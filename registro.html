@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b110e">
+  <title>Crear cuenta · RED DIGITAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/fx.css">
+</head>
+<body>
+  <main class="auth">
+    <div class="public-logo"><span class="brand-mark">R</span><span>RED<span>DIGITAL</span></span></div>
+    <section class="panel">
+      <h1>Crear cuenta</h1>
+      <p class="muted">Sumate a la red. Revisamos tu solicitud y te habilitamos.</p>
+      <form id="registerForm" class="form">
+        <div class="field">
+          <label for="name">Nombre y apellido</label>
+          <input id="name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="phone">WhatsApp con código de país</label>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="549264…" required>
+        </div>
+        <div class="field">
+          <label for="slug">Nombre de tu tienda</label>
+          <input id="slug" placeholder="mi-negocio" pattern="[A-Za-z0-9\-]{3,30}" title="3 a 30 caracteres: letras, números o guiones" autocapitalize="none" spellcheck="false" required>
+          <small>Tu enlace será: tudominio.com/?r=mi-negocio</small>
+        </div>
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
+        </div>
+        <button type="submit" class="btn btn-primary block">Enviar solicitud</button>
+      </form>
+      <p id="message" class="notice hidden" role="alert"></p>
+      <p class="muted small"><a href="login.html">Ya tengo cuenta</a></p>
+    </section>
+  </main>
+  <script type="module" src="assets/js/register.js"></script>
+  <script src="assets/js/ui.js" defer></script>
+</body>
+</html>

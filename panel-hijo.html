@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b110e">
+  <title>RED DIGITAL · Mi panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/fx.css">
+</head>
+<body class="app-body reseller-body">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <a class="brand brand-lockup" href="panel-hijo.html">
+        <span class="brand-mark">R</span>
+        <span>RED<span class="brand-accent">DIGITAL</span><small>Panel de vendedor</small></span>
+      </a>
+      <nav class="app-nav" aria-label="Navegación del revendedor">
+        <button class="nav-item active" data-view="inicio"><span class="nav-icon">⌂</span><span>Inicio</span></button>
+        <button class="nav-item" data-view="operaciones"><span class="nav-icon">⇄</span><span>Operaciones</span><span class="nav-count" id="pendingNav">0</span></button>
+        <button class="nav-item" data-view="perfil"><span class="nav-icon">◉</span><span>Perfil</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="logout" class="nav-item logout-btn"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span>Cerrar sesión</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-topbar">
+        <div class="mobile-brand"><span class="brand-mark">R</span><b>RED<span class="brand-accent">DIGITAL</span></b></div>
+        <div class="topbar-context"><span id="currentSection">Resumen</span></div>
+        <div class="topbar-actions">
+          <button class="notification-bell" id="notificationBell" aria-label="Abrir novedades" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="campaignNavCount" class="bell-count hidden">0</span></button>
+        </div>
+        <div class="topbar-user">
+          <div class="user-avatar reseller-avatar">V</div>
+          <div class="user-meta"><b id="welcome">Revendedor</b><small>Vendedor</small></div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="app-view active" id="view-inicio">
+          <div class="view-heading">
+            <div>
+              <h1>Hola, <span id="welcomeTitle">...</span></h1>
+              <p>Este es el estado de tu actividad comercial.</p>
+            </div>
+            <button id="newOrder" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nueva operación</button>
+          </div>
+          <div class="metric-grid reseller-metrics">
+            <article class="metric-card">
+              <div class="metric-top"><span>Operaciones</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span></div>
+              <strong id="countOrders">0</strong><small>Ventas y demos registradas</small>
+            </article>
+            <article class="metric-card metric-yellow">
+              <div class="metric-top"><span>Pendientes</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+              <strong id="countPending">0</strong><small>Esperando gestión</small>
+            </article>
+            <article class="metric-card metric-green">
+              <div class="metric-top"><span>Entregadas</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+              <strong id="countDelivered">0</strong><small>Operaciones completadas</small>
+            </article>
+          </div>
+          <div class="dashboard-grid reseller-dash">
+            <article class="surface-card wide-card">
+              <div class="card-heading"><div><h2>Renovaciones próximas</h2><p class="muted">Clientes que necesitan seguimiento.</p></div><button class="text-action" data-goto="operaciones" data-op-open="renovaciones">Ver agenda</button></div>
+              <div id="summaryRenewals" class="summary-list"><div class="empty">Cargando renovaciones…</div></div>
+            </article>
+            <article class="surface-card">
+              <div class="card-heading"><div><h2>Acciones pendientes</h2><p class="muted">Lo que necesita tu atención.</p></div></div>
+              <div id="summaryActions" class="summary-list"><div class="empty">Cargando pendientes…</div></div>
+            </article>
+            <article class="surface-card promo-card">
+              <div class="promo-glow"></div>
+              <h2>Tu negocio, listo para compartir.</h2>
+              <p>Copiá tu enlace personal y recibí nuevas consultas.</p>
+              <button class="btn btn-primary" id="copyLandingHome">Copiar enlace de mi landing</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="app-view" id="view-operaciones">
+          <div class="view-heading">
+            <div>
+              <h1>Mis operaciones</h1>
+              <p>Registrá ventas y pedí al administrador la demo o activación.</p>
+            </div>
+            <button class="btn btn-primary" id="newOrderAlt">Nueva operación</button>
+          </div>
+          <div class="operation-tabs" role="tablist" aria-label="Secciones de operaciones">
+            <button class="operation-tab active" data-op-tab="registro">Registro</button>
+            <button class="operation-tab" data-op-tab="comisiones">Comisiones</button>
+            <button class="operation-tab" data-op-tab="renovaciones">Renovaciones</button>
+          </div>
+          <div class="operation-panel active" id="op-registro"><article class="surface-card">
+            <div class="card-heading"><div><h2>Registro de operaciones</h2></div>
+              <span class="live-tag"><i></i> En vivo</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Cliente</th><th>Servicio</th><th>Tipo</th><th>Venta</th><th>Comisión</th><th>A transferir</th><th>Comprobante</th><th>Estado</th><th>Acción</th></tr></thead>
+                <tbody id="orders"></tbody>
+              </table>
+            </div>
+          </article>
+          <p class="helper-note"><span>!</span> En ventas pagas, adjuntá el comprobante antes de enviar al administrador.</p>
+          </div>
+          <div class="operation-panel" id="op-comisiones">
+
+          <div class="metric-grid reseller-finance-metrics">
+            <article class="metric-card">
+              <div class="metric-top"><span>Ventas aprobadas</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span></div>
+              <strong id="resFinanceSales">$0</strong><small>Pagas aprobadas o entregadas</small>
+            </article>
+            <article class="metric-card metric-green">
+              <div class="metric-top"><span>Tus comisiones</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 5-14 14"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span></div>
+              <strong id="resFinanceCommission">$0</strong><small>De ventas aprobadas</small>
+            </article>
+            <article class="metric-card metric-yellow">
+              <div class="metric-top"><span>A transferir</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></div>
+              <strong id="resFinanceTransfer">$0</strong><small>Según solicitudes enviadas</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>En gestión</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+              <strong id="resFinancePending">0</strong><small>Esperando respuesta</small>
+            </article>
+          </div>
+          <article class="surface-card reseller-finance-card">
+            <div class="card-heading"><div><h2>Mis ventas y comisiones</h2></div>
+              <span class="live-tag"><i></i> En vivo</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Fecha</th><th>Cliente</th><th>Servicio</th><th>Venta</th><th>Comisión</th><th>A transferir</th><th>Estado</th></tr></thead>
+                <tbody id="resFinanceRows"></tbody>
+              </table>
+            </div>
+          </article>
+          <p class="finance-disclaimer"><span>i</span> Importes calculados según tus operaciones y comisiones. No confirman que una transferencia fue recibida: eso lo valida el administrador.</p>
+
+          </div>
+          <div class="operation-panel" id="op-renovaciones">
+          <article class="surface-card reseller-finance-card"><div class="card-heading"><div><h2>Activaciones y renovaciones</h2></div></div><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Servicio</th><th>Entrega / activación</th><th>Próxima renovación</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="resScheduleRows"></tbody></table></div></article>
+
+          </div>
+        </section>
+
+        <div class="notification-drawer hidden" id="notificationDrawer" aria-label="Novedades">
+          <div class="drawer-head"><div><h2>Novedades</h2><p>Promociones y avisos de la administración.</p></div><button class="icon-close" id="closeNotificationDrawer" aria-label="Cerrar">×</button></div>
+          <div id="resellerCampaignList" class="reseller-campaign-list"><div class="empty">Cargando novedades…</div></div>
+        </div>
+        <section class="app-view" id="view-perfil">
+          <div class="view-heading">
+            <div>
+              <h1>Mi negocio</h1>
+              <p>Tu perfil comercial y el enlace de tu landing.</p>
+            </div>
+          </div>
+          <article class="surface-card landing-share-card profile-landing-card">
+            <div class="landing-preview-mark">R<span> DIGITAL</span></div>
+            
+            <h2>Tu catálogo está listo.</h2>
+            <p>Quien abra este enlace verá los servicios activos y podrá escribirte por WhatsApp.</p>
+            <div class="copy-link-row">
+              <code id="landingUrl">Generando enlace…</code>
+              <button id="copyLanding" class="btn btn-primary">Copiar enlace</button>
+            </div>
+            <a id="openLanding" class="text-action landing-open" target="_blank" rel="noopener">Abrir mi landing</a>
+          </article>
+          <article class="surface-card profile-card">
+            <div class="profile-avatar" id="profileAvatar">V</div>
+            <div>
+              
+              <h2 id="profileName">Revendedor</h2>
+              <p id="profileEmail" class="muted">—</p>
+              <span class="pill pill-green">Cuenta habilitada</span>
+            </div>
+            <div class="profile-divider"></div>
+            <div class="profile-data">
+              <div><small>WhatsApp comercial</small><b id="profilePhone">No configurado</b></div>
+              <div><small>Identificador</small><b id="profileUid">—</b></div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><h2 id="modalTitle">Registrar cliente</h2></div>
+        <button class="icon-close" id="closeModal" aria-label="Cerrar">×</button>
+      </div>
+      <form id="orderForm" class="form-grid">
+        <label class="field full-field">Nombre del cliente<input id="customerName" required placeholder="Nombre y apellido"></label>
+        <label class="field full-field">WhatsApp del cliente<input id="customerPhone" required placeholder="549…"></label>
+        <label class="field full-field">Servicio
+          <select id="serviceSelect" required><option value="">Seleccioná un servicio</option></select>
+        </label>
+        <label class="field full-field">Tipo de operación
+          <select id="orderType"><option value="demo">Demo gratuita</option><option value="paid">Venta paga</option></select>
+        </label>
+        <label class="field full-field" id="operationKindField">Movimiento comercial
+          <select id="operationKind"><option value="activation">Nueva activación</option><option value="renewal">Renovación</option></select>
+        </label>
+        <label class="field" id="activationDateField">Fecha de activación<input id="activationDate" type="date"></label>
+        <label class="field" id="renewalDateField">Próximo vencimiento<input id="renewalDate" type="date"></label>
+        <label class="field full-field hidden" id="priceField">Precio de venta (ARS)<input id="salePrice" type="number" min="1" step="1" placeholder="15000"></label>
+        <div class="surface-card full-field price-preview" id="operationCommissionPreview"><div><small>Comisión estimada</small><b id="operationCommissionValue">$0</b></div><div><small>A transferir</small><b id="operationTransferValue">$0</b></div></div>
+        <div class="modal-actions full-field">
+          <button type="button" class="btn btn-ghost" id="cancelModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar operación</button>
+        </div>
+      </form>
+      <p id="orderMessage" class="inline-message hidden"></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="priceModal" role="dialog" aria-modal="true">
+    <div class="modal-card"><div class="modal-head"><div><h2>Ajustar importe</h2></div><button class="icon-close" id="closePriceModal">×</button></div>
+      <form id="priceForm" class="form-grid"><input id="priceRequestId" type="hidden"><input id="priceRequestKind" type="hidden">
+        <label class="field full-field">Precio final al cliente (ARS)<input id="finalSalePrice" type="number" min="1" step="1" required></label>
+        <div class="surface-card full-field price-preview"><div><small>Comisión</small><b id="priceCommissionPreview">$0</b></div><div><small>A transferir</small><b id="priceTransferPreview">$0</b></div></div>
+        <div class="modal-actions full-field"><button type="button" class="btn btn-ghost" id="cancelPriceModal">Cancelar</button><button class="btn btn-primary" type="submit">Guardar precio</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true"><div class="modal-card"><div class="modal-head"><div><h2>Fechas del servicio</h2></div><button class="icon-close" id="closeScheduleModal">×</button></div><form id="scheduleForm" class="form-grid"><input id="scheduleId" type="hidden"><input id="scheduleKind" type="hidden"><label class="field">Movimiento<select id="scheduleOperationKind"><option value="activation">Activación</option><option value="renewal">Renovación</option></select></label><label class="field">Fecha de entrega del servicio<input id="scheduleDeliveryDate" type="date"></label><label class="field">Fecha de activación<input id="scheduleActivationDate" type="date"></label><label class="field full-field">Próxima renovación / vencimiento<input id="scheduleRenewalDate" type="date"></label><p class="muted small full-field">Las alertas de renovación se activan cuando se carga el próximo vencimiento.</p><div class="modal-actions full-field"><button type="button" class="btn btn-ghost" id="cancelScheduleModal">Cancelar</button><button class="btn btn-primary" type="submit">Guardar fechas</button></div></form><p id="scheduleMessage" class="inline-message hidden"></p></div></div>
+  <div class="modal-backdrop hidden" id="campaignNoticeModal" role="dialog" aria-modal="true"><div class="modal-card campaign-notice-card"><div class="modal-head"><div><h2 id="campaignNoticeTitle">Novedad de la red</h2></div><button class="icon-close" id="closeCampaignNotice">×</button></div><div id="campaignNoticeBody"></div><div class="modal-actions"><button class="btn btn-ghost" id="laterCampaign">Ver después</button><button class="btn btn-primary" id="acceptCampaign">Aceptar promoción</button></div></div></div>
+  <div class="modal-backdrop hidden" id="renewalAlertModal" role="dialog" aria-modal="true" aria-labelledby="renewalAlertTitle"><div class="modal-card renewal-alert-card"><div class="modal-head"><div><h2 id="renewalAlertTitle">Renovaciones próximas</h2></div><button class="icon-close" id="closeRenewalAlert">×</button></div><div id="renewalAlertList" class="renewal-alert-list"></div><div class="modal-actions"><button class="btn btn-primary" id="dismissRenewalAlert">Entendido</button></div></div></div>
+  <script type="module" src="assets/js/panel.js"></script>
+<script src="assets/js/ui.js" defer></script>
+</body>
+</html>

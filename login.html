@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b110e">
+  <title>Ingresar · RED DIGITAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/fx.css">
+</head>
+<body>
+  <main class="auth">
+    <div class="public-logo"><span class="brand-mark">R</span><span>RED<span>DIGITAL</span></span></div>
+    <section class="panel">
+      <h1>Ingresar</h1>
+      <p class="muted">Accedé a tu cuenta.</p>
+      <form id="loginForm" class="form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" required autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary block">Iniciar sesión</button>
+      </form>
+      <p id="message" class="notice hidden" role="alert"></p>
+      <p class="muted small">¿Querés vender servicios? <a href="registro.html">Solicitá una cuenta</a></p>
+    </section>
+  </main>
+  <script type="module" src="assets/js/login.js"></script>
+  <script src="assets/js/ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b110e">
+  <title>Servicios digitales · RED DIGITAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/fx.css">
+</head>
+<body class="public-body">
+<div class="public-shell">
+  <header class="public-header">
+    <div class="public-logo"><span class="brand-mark">R</span><span>RED<span>DIGITAL</span></span></div>
+    <div class="seller-chip"><i></i><span id="sellerName">Asesor digital</span></div>
+  </header>
+  <main>
+    <section class="sales-hero">
+      <div class="hero-copy">
+        <h1>Elegí tu próximo servicio digital.</h1>
+        <p>Compará opciones y beneficios, y consultá directo con tu asesor.</p>
+        <div class="hero-proof"><span>Atención personalizada</span><span>Solicitud en un minuto</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-glass">
+          <span>Tu asesor</span>
+          <strong id="heroSeller">Asesor digital</strong>
+          <a id="heroWhatsapp" class="btn btn-primary block" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+    <section id="landingCampaigns" class="landing-campaigns hidden" aria-label="Promociones"></section>
+    <section class="catalog-section" id="catalogo">
+      <div class="catalog-heading"><h2>Servicios disponibles</h2><span class="catalog-count" id="catalogCount">Cargando</span></div>
+      <p id="landingStatus" class="notice hidden"></p>
+      <div id="services" class="public-services"><div class="catalog-loading"><span class="loader"></span>Cargando servicios…</div></div>
+    </section>
+    <section class="public-contact">
+      <div><h2>¿Dudas? Te ayudamos a elegir.</h2><p>Escribile a tu asesor y te responde por WhatsApp.</p></div>
+      <a id="generalWhatsapp" class="btn btn-primary" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </section>
+  </main>
+  <footer class="public-footer"><span>RED<span>DIGITAL</span></span><small>© <span id="year"></span> · Servicios sujetos a disponibilidad y condiciones del proveedor.</small></footer>
+</div>
+
+<a id="floatWhatsapp" class="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>WhatsApp</span></a>
+
+<div class="public-modal hidden" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+ <div class="public-modal-card"><button class="modal-x" data-close-info aria-label="Cerrar">×</button><div id="infoImage" class="info-image"></div><div class="info-body"><span class="tag" id="infoCategory">Servicio</span><h2 id="infoTitle">Servicio</h2><div id="infoRibbon" class="service-ribbon hidden"></div><p id="infoDescription"></p><div id="infoDetails" class="info-details"></div><div id="infoPrice" class="info-price"></div><div class="info-actions"><button id="infoAsk" class="btn btn-primary">Consultar</button><button id="infoDemo" class="btn btn-outline hidden">Pedir demo gratis</button></div></div></div>
+</div>
+<div class="public-modal hidden" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="requestTitle">
+ <div class="public-modal-card request-card"><button class="modal-x" data-close-request aria-label="Cerrar">×</button><div class="info-body"><h2 id="requestTitle">Consultar este servicio</h2><p id="requestServiceLabel" class="muted"></p>
+ <form id="leadForm" class="public-form">
+  <label>Tu nombre<input id="leadName" autocomplete="name" required maxlength="80" placeholder="Nombre y apellido"></label>
+  <label>Tu WhatsApp<input id="leadPhone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="Código de área + número"></label>
+  <div id="requestTypeWrap" class="request-type"><label class="request-radio"><input type="radio" name="requestType" value="paid" checked><span>Consultar / contratar</span></label><label class="request-radio" id="demoChoice"><input type="radio" name="requestType" value="demo"><span>Demo gratis</span></label></div>
+  <button id="submitLead" class="btn btn-primary block" type="submit">Enviar consulta</button><small>Registramos tu solicitud y abrimos WhatsApp con tu asesor.</small>
+ </form><p id="leadMessage" class="notice error hidden"></p></div></div>
+</div>
+<div class="public-modal hidden" id="handoffModal" role="dialog" aria-modal="true" aria-labelledby="handoffTitle">
+ <div class="public-modal-card handoff-card">
+  <div class="info-body">
+   <div class="handoff-success-mark">✓</div>
+   <h2 id="handoffTitle">¡Listo! Registramos tu solicitud.</h2>
+   <p id="handoffService" class="muted">Servicio seleccionado</p>
+   <div class="handoff-instruction">
+    <strong>Falta un paso</strong>
+    <span>Enviá el mensaje preparado por WhatsApp para coordinar con tu asesor.</span>
+   </div>
+   <div class="handoff-id"><small>Nº de solicitud</small><b id="handoffRequestId">—</b></div>
+   <a id="continueWhatsapp" class="btn btn-primary block" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+   <button id="closeHandoff" class="btn btn-quiet block" type="button">Volver al catálogo</button>
+  </div>
+ </div>
+</div>
+<script>document.querySelector('#year').textContent=new Date().getFullYear()</script>
+<script type="module" src="assets/js/landing.js"></script>
+<script src="assets/js/ui.js" defer></script>
+</body></html>

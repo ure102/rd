@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b110e">
+  <title>RED DIGITAL · Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/fx.css">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <a class="brand brand-lockup" href="master.html">
+        <span class="brand-mark">R</span>
+        <span>RED<span class="brand-accent">DIGITAL</span><small>Panel master</small></span>
+      </a>
+      <nav class="app-nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span>Resumen</span></button>
+        <button class="nav-item" data-view="solicitudes"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span><span>Solicitudes</span><span class="nav-count" id="navRequests">0</span></button>
+        <button class="nav-item" data-view="consultas"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Consultas</span></button>
+        <button class="nav-item" data-view="revendedores"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Revendedores</span></button>
+        <button class="nav-item" data-view="servicios"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span>Servicios</span></button>
+        <button class="nav-item" data-view="contabilidad"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span>Contabilidad</span></button>
+        <button class="nav-item" data-view="campanas"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><span>Campañas</span><span class="nav-count" id="navCampaigns">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="logout" class="nav-item logout-btn"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span>Cerrar sesión</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-topbar">
+        <div class="mobile-brand"><span class="brand-mark">R</span><b>RED<span class="brand-accent">DIGITAL</span></b></div>
+        <div class="topbar-context"><span id="currentSection">Resumen general</span></div>
+        <div class="topbar-user">
+          <div class="user-avatar">M</div>
+          <div class="user-meta"><b id="masterName">Administrador</b><small>Administrador</small></div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="app-view active" id="view-dashboard">
+          <div class="view-heading">
+            <div>
+              <h1>Resumen general</h1>
+              <p>La actividad de tu red comercial de un vistazo.</p>
+            </div>
+            <div class="heading-date" id="todayLabel"></div>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <div class="metric-top"><span>Operaciones</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span></div>
+              <strong id="statOrders">0</strong><small>Total registradas</small>
+            </article>
+            <article class="metric-card metric-green">
+              <div class="metric-top"><span>Revendedores</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div>
+              <strong id="statResellers">0</strong><small>En tu red comercial</small>
+            </article>
+            <article class="metric-card metric-yellow">
+              <div class="metric-top"><span>Servicios activos</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span></div>
+              <strong id="statServices">0</strong><small>Visibles en las landings</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Consultas</span><span class="metric-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></div>
+              <strong id="statLeads">0</strong><small>Interesados captados</small>
+            </article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="surface-card wide-card">
+              <div class="card-heading"><div><h2>Solicitudes recientes</h2></div>
+                <button class="text-action" data-goto="solicitudes">Ver todas</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Cliente</th><th>Servicio</th><th>Modalidad</th><th>Importe</th><th>Estado</th></tr></thead>
+                  <tbody id="recentRequests"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="surface-card quick-card">
+              <div class="card-heading"><div><h2>Gestionar</h2></div></div>
+              <button class="quick-link" data-goto="revendedores"><span class="quick-symbol green-symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><b>Revendedores</b><small>Aprobar y administrar cuentas</small></span><span class="quick-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
+              <button class="quick-link" data-goto="servicios"><span class="quick-symbol yellow-symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span><b>Catálogo</b><small>Publicar y editar servicios</small></span><span class="quick-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
+              <button class="quick-link" data-goto="consultas"><span class="quick-symbol green-symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Consultas</b><small>Contactos desde las landings</small></span><span class="quick-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="app-view" id="view-solicitudes">
+          <div class="view-heading">
+            <div>
+              <h1>Solicitudes</h1>
+              <p>Demos y activaciones enviadas por tu equipo.</p>
+            </div>
+            <span class="section-chip" id="requestCount">0 pendientes</span>
+          </div>
+          <article class="surface-card">
+            <div class="card-heading"><div><h2>Solicitudes recibidas</h2></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Cliente</th><th>Servicio</th><th>Tipo</th><th>Precio sugerido</th><th>Precio venta</th><th>A transferir</th><th>Comprobante</th><th>Revendedor</th><th>Acciones</th></tr></thead>
+                <tbody id="requests"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="app-view" id="view-consultas">
+          <div class="view-heading">
+            <div>
+              <h1>Consultas</h1>
+              <p>Personas que escribieron desde las landings de tus revendedores.</p>
+            </div>
+          </div>
+          <article class="surface-card">
+            <div class="card-heading"><div><h2>Consultas recibidas</h2></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Fecha</th><th>ID</th><th>Cliente</th><th>Whatsapp</th><th>Servicio</th><th>Revendedor</th><th>Reenvíos</th><th>Estado</th></tr></thead>
+                <tbody id="leads"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="surface-card">
+            <div class="card-heading"><div><h2>Historial de solicitudes al administrador</h2></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>ID solicitud</th><th>Revendedor</th><th>Intento</th><th>Canal</th></tr></thead><tbody id="attempts"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="app-view" id="view-revendedores">
+          <div class="view-heading">
+            <div>
+              <h1>Revendedores</h1>
+              <p>Accesos y estado de tu equipo de ventas.</p>
+            </div>
+          </div>
+          <article class="surface-card">
+            <div class="card-heading"><div><h2>Equipo de ventas</h2></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nombre</th><th>Email</th><th>Estado</th><th>Enlace individual</th><th>Acción</th></tr></thead>
+                <tbody id="resellers"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="app-view" id="view-contabilidad">
+          <div class="view-heading"><div><h1>Contabilidad</h1><p>Ventas, comisiones, transferencias y costos por operación.</p></div></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>Ventas confirmadas</span></div><strong id="financeGross">$0</strong><small>Operaciones aprobadas o entregadas</small></article>
+            <article class="metric-card metric-yellow"><div class="metric-top"><span>Comisiones</span></div><strong id="financeCommissions">$0</strong><small>Ganancias de revendedores</small></article>
+            <article class="metric-card"><div class="metric-top"><span>A transferir</span></div><strong id="financeTransfer">$0</strong><small>Importe neto para Master</small></article>
+            <article class="metric-card metric-green"><div class="metric-top"><span>Resultado estimado</span></div><strong id="financeProfit">$0</strong><small>Transferencia menos costo mayorista</small></article>
+          </div>
+          <article class="surface-card"><div class="card-heading"><div><h2>Movimientos comerciales</h2></div></div>
+            <div class="table-wrap"><table><thead><tr><th>ID</th><th>Fecha</th><th>Revendedor</th><th>Servicio</th><th>Sugerido</th><th>Venta</th><th>Comisión</th><th>A transferir</th><th>Costo</th><th>Resultado</th><th>Estado</th></tr></thead><tbody id="financeRows"></tbody></table></div>
+          </article>
+          <article class="surface-card"><div class="card-heading"><div><h2>Activaciones y renovaciones</h2></div></div><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Servicio</th><th>Revendedor</th><th>Entrega / activación</th><th>Próxima renovación</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="masterScheduleRows"></tbody></table></div></article>
+        </section>
+        <section class="app-view" id="view-campanas">
+          <div class="view-heading"><div><h1>Campañas</h1><p>Avisos y promociones para tu red. Cada revendedor decide si publica el flyer.</p></div></div>
+          <div class="campaign-admin-grid">
+            <article class="surface-card">
+              <div class="card-heading"><div><h2>Crear notificación</h2></div></div>
+              <form id="campaignForm" class="form-grid">
+                <label class="field full-field">Título<input id="campaignTitle" required maxlength="90" placeholder="BLACK FRIDAY · 30% OFF"></label>
+                <label class="field full-field">Mensaje<textarea id="campaignMessage" rows="3" required maxlength="500" placeholder="Contá la promoción y sus condiciones."></textarea></label>
+                <label class="field">Destinatarios<select id="campaignTarget"><option value="all">Toda la red</option><option value="selected">Elegir revendedores</option></select></label>
+                <label class="field full-field hidden" id="campaignResellersWrap">Revendedores<select id="campaignResellers" multiple size="5"></select><small>Ctrl/Cmd para elegir varios. En celular, mantené presionado.</small></label>
+                <label class="field full-field">Flyer / imagen<input id="campaignImage" type="file" accept="image/*"></label>
+                <label class="field full-field"><span><input id="campaignShowLanding" type="checkbox" checked> Permitir que el revendedor la publique en su landing al aceptarla</span></label>
+                <div class="full-field"><button class="btn btn-primary" type="submit">Enviar notificación</button></div>
+              </form><p id="campaignMessageStatus" class="inline-message hidden"></p>
+            </article>
+            <article class="surface-card"><div class="card-heading"><div><h2>Campañas enviadas</h2></div><span class="section-chip" id="campaignCount">0</span></div><div id="campaignList" class="campaign-list"></div></article>
+          </div>
+          <article class="surface-card"><div class="card-heading"><div><h2>Aceptación de campañas</h2></div></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Campaña</th><th>Revendedor</th><th>Decisión</th><th>Landing</th></tr></thead><tbody id="campaignResponses"></tbody></table></div></article>
+        </section>
+        <section class="app-view" id="view-servicios">
+          <div class="view-heading">
+            <div>
+              <h1>Servicios</h1>
+              <p>Qué productos aparecen en las landings de tu red.</p>
+            </div>
+          </div>
+          <div class="service-admin-grid">
+            <article class="surface-card service-form-card">
+              <div class="card-heading"><div><h2>Publicar servicio</h2></div>
+                
+              </div>
+              <form id="addService" class="form-grid">
+                <label class="field full-field">Nombre del servicio<input id="serviceName" placeholder="Ej. TV Digital Premium" required></label>
+                <label class="field">Categoría<input id="serviceCategory" placeholder="TV Digital, Internet…" required></label>
+                <label class="field">Precio público orientativo<input id="servicePrice" type="number" min="0" value="0"></label>
+                <label class="field full-field">Descripción corta<input id="serviceDescription" placeholder="Texto visible en la tarjeta"></label>
+                <label class="field full-field">Descripción completa<textarea id="serviceDetails" rows="3" placeholder="Información que verá el cliente en Más info"></textarea></label>
+                <label class="field full-field">Beneficios (uno por línea)<textarea id="serviceFeatures" rows="3" placeholder="Imagen HD&#10;Activación rápida&#10;Atención personalizada"></textarea></label>
+                <label class="field full-field">Cinta individual<input id="serviceRibbon" placeholder="Ej. Elegido por su calidad de imagen y velocidad"></label>
+                <label class="field">Precio promocional<input id="servicePromoPrice" type="number" min="0" value="0"></label>
+                <label class="field">Costo mayorista (privado)<input id="serviceCost" type="number" min="0" value="0"></label>
+                <label class="field">Comisión por activación<input id="serviceCommission" type="number" min="0" step="0.01" value="10"></label>
+                <label class="field">Tipo activación<select id="serviceCommissionType"><option value="percent">Porcentaje</option><option value="fixed">Importe fijo</option></select></label>
+                <label class="field full-field"><span><input id="serviceSameRenewal" type="checkbox" checked> Usar la misma comisión para renovaciones</span></label>
+                <div class="renewal-commission-fields full-field hidden" id="serviceRenewalFields">
+                  <label class="field">Comisión por renovación<input id="serviceRenewalCommission" type="number" min="0" step="0.01" value="10"></label>
+                  <label class="field">Tipo renovación<select id="serviceRenewalCommissionType"><option value="percent">Porcentaje</option><option value="fixed">Importe fijo</option></select></label>
+                </div>
+                <label class="field">Precio mínimo permitido<input id="serviceMinPrice" type="number" min="0" value="0"></label>
+                <label class="field full-field">Imagen del servicio<input id="serviceImage" type="file" accept="image/*"></label>
+                <label class="field full-field"><span><input id="serviceAllowDemo" type="checkbox"> Permitir solicitud de demo gratuita</span></label>
+                <label class="field full-field"><span><input id="serviceRecurring" type="checkbox" checked> Servicio recurrente (requiere fecha de renovación)</span></label>
+                <div class="full-field"><button class="btn btn-primary" type="submit">Publicar servicio</button></div>
+              </form>
+              <p id="message" class="inline-message hidden"></p>
+            </article>
+            <article class="surface-card">
+              <div class="card-heading"><div><h2>Servicios publicados</h2></div>
+                <span class="section-chip" id="serviceCount">0 servicios</span>
+              </div>
+              <div id="serviceList" class="service-list"></div>
+            </article>
+          </div>
+          <article class="surface-card">
+            <div class="card-heading"><div><h2>WhatsApp administrador</h2></div></div>
+            <form id="adminSettingsForm" class="form-grid">
+              <label class="field">Número con código de país<input id="adminWhatsapp" type="tel" placeholder="549264..." required></label>
+              <div class="field" style="align-content:end"><button class="btn btn-primary" type="submit">Guardar número</button></div>
+            </form><p id="settingsMessage" class="inline-message hidden"></p>
+          </article>
+        </section>
+      </div>
+
+      </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="editServiceModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head"><div><h2>Editar servicio</h2></div><button class="icon-close" id="closeEditService" aria-label="Cerrar">×</button></div>
+      <form id="editServiceForm" class="form-grid">
+        <input id="editServiceId" type="hidden">
+        <label class="field full-field">Nombre<input id="editServiceName" required></label>
+        <label class="field">Categoría<input id="editServiceCategory"></label>
+        <label class="field">Precio recomendado<input id="editServicePrice" type="number" min="0"></label>
+        <label class="field">Precio promocional<input id="editServicePromo" type="number" min="0"></label>
+        <label class="field">Costo mayorista privado<input id="editServiceCost" type="number" min="0"></label>
+        <label class="field">Precio mínimo<input id="editServiceMin" type="number" min="0"></label>
+        <label class="field">Comisión por activación<input id="editServiceCommission" type="number" min="0" step="0.01"></label>
+        <label class="field">Tipo activación<select id="editServiceCommissionType"><option value="percent">Porcentaje</option><option value="fixed">Importe fijo</option></select></label>
+        <label class="field full-field"><span><input id="editServiceSameRenewal" type="checkbox"> Usar la misma comisión para renovaciones</span></label>
+        <div class="renewal-commission-fields full-field hidden" id="editServiceRenewalFields">
+          <label class="field">Comisión por renovación<input id="editServiceRenewalCommission" type="number" min="0" step="0.01"></label>
+          <label class="field">Tipo renovación<select id="editServiceRenewalCommissionType"><option value="percent">Porcentaje</option><option value="fixed">Importe fijo</option></select></label>
+        </div>
+        <label class="field full-field">Descripción corta<input id="editServiceDescription"></label>
+        <label class="field full-field">Descripción completa<textarea id="editServiceDetails" rows="3"></textarea></label>
+        <label class="field full-field">Beneficios (uno por línea)<textarea id="editServiceFeatures" rows="3"></textarea></label>
+        <label class="field full-field">Cinta individual<input id="editServiceRibbon"></label>
+        <label class="field full-field">Reemplazar imagen<input id="editServiceImage" type="file" accept="image/*"></label>
+        <label class="field full-field"><span><input id="editServiceDemo" type="checkbox"> Permitir demo gratuita</span></label>
+        <label class="field full-field"><span><input id="editServiceRecurring" type="checkbox"> Servicio recurrente</span></label>
+        <div class="modal-actions full-field"><button type="button" class="btn btn-ghost" id="cancelEditService">Cancelar</button><button type="submit" class="btn btn-primary">Guardar cambios</button></div>
+      </form>
+      <p id="editServiceMessage" class="inline-message hidden"></p>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="masterScheduleModal" role="dialog" aria-modal="true"><div class="modal-card"><div class="modal-head"><div><h2>Fechas del servicio</h2></div><button class="icon-close" id="closeMasterSchedule">×</button></div><form id="masterScheduleForm" class="form-grid"><input id="masterScheduleId" type="hidden"><input id="masterScheduleKind" type="hidden"><label class="field">Movimiento<select id="masterScheduleOperation"><option value="activation">Activación</option><option value="renewal">Renovación</option></select></label><label class="field">Fecha de entrega del servicio<input id="masterDeliveryDate" type="date"></label><label class="field">Fecha de activación<input id="masterActivationDate" type="date"></label><label class="field full-field">Próxima renovación / vencimiento<input id="masterRenewalDate" type="date"></label><p class="muted small full-field">Las alertas de renovación se activan al cargar el próximo vencimiento.</p><div class="modal-actions full-field"><button type="button" class="btn btn-ghost" id="cancelMasterSchedule">Cancelar</button><button type="submit" class="btn btn-primary">Guardar fechas</button></div></form></div></div>
+  <div class="modal-backdrop hidden" id="renewalAlertModal" role="dialog" aria-modal="true" aria-labelledby="renewalAlertTitle"><div class="modal-card renewal-alert-card"><div class="modal-head"><div><h2 id="renewalAlertTitle">Vencimientos próximos</h2></div><button class="icon-close" id="closeRenewalAlert" aria-label="Cerrar">×</button></div><p class="muted" style="margin:-8px 0 16px">Vencen en los próximos 3 días o ya vencieron.</p><div id="renewalAlertList" class="renewal-alert-list"></div><div class="modal-actions"><button class="btn btn-primary" id="dismissRenewalAlert">Entendido</button></div></div></div>
+  <script type="module" src="assets/js/master.js"></script>
+<script src="assets/js/ui.js" defer></script>
+</body>
+</html>
