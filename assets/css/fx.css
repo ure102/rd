@@ -1,0 +1,102 @@
+/* RED DIGITAL · capa FX (animaciones + neón). Se carga después de styles.css; borrar este archivo la deshabilita. */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{--neon:#4fdc92;--neon-glow:0 0 0 1px rgba(79,220,146,.35),0 0 18px rgba(79,220,146,.22),0 0 42px rgba(79,220,146,.10)}
+
+/* Fondo vivo y sutil */
+body::before{background:radial-gradient(900px 480px at 85% -8%,rgba(79,220,146,.12),transparent 70%),radial-gradient(700px 420px at -5% 105%,rgba(79,220,146,.07),transparent 70%);animation:bgDrift 18s ease-in-out infinite alternate}
+@keyframes bgDrift{to{transform:translate3d(-2%,1.5%,0) scale(1.05)}}
+
+/* Bordes neón: línea fina con degradé en todas las tarjetas */
+.surface-card,.metric-card,.public-service-card,.service-row,.campaign-item,.reseller-campaign-card,.landing-promo,.public-contact,.panel,.hero-glass,.user-menu{position:relative}
+.surface-card::before,.metric-card::before,.public-service-card::before,.campaign-item::before,.reseller-campaign-card::before,.landing-promo::before,.public-contact::before,.panel::before,.hero-glass::before,.service-row::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(135deg,rgba(79,220,146,.5),rgba(79,220,146,0) 32%,rgba(79,220,146,0) 68%,rgba(79,220,146,.28));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+  opacity:.55;transition:opacity .25s}
+.surface-card:hover::before,.metric-card:hover::before,.public-service-card:hover::before,.service-row:hover::before,.campaign-item:hover::before{opacity:1}
+.surface-card,.metric-card,.public-service-card{transition:box-shadow .3s,transform .3s,border-color .3s}
+.metric-card:hover,.public-service-card:hover{box-shadow:0 0 24px -4px rgba(79,220,146,.28),0 18px 40px -22px rgba(0,0,0,.8)}
+
+/* Borde neón giratorio en las tarjetas destacadas */
+.promo-card::after,.landing-share-card::after,.public-contact::after,.hero-glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--a),transparent 0 62%,rgba(79,220,146,.95) 80%,#b6ffd7 86%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:spinA 6s linear infinite}
+@keyframes spinA{to{--a:360deg}}
+.promo-card,.landing-share-card,.public-contact,.hero-glass{box-shadow:0 0 40px -12px rgba(79,220,146,.25)}
+
+/* Botones: brillo neón + destello */
+.btn-primary,.btn:not(.secondary):not(.btn-ghost):not(.btn-quiet):not(.btn-outline):not(.danger):not(.green){position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 6px 22px -6px rgba(79,220,146,.55)}
+.btn-primary::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-70%}100%{left:130%}}
+.btn-primary:hover{box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 8px 30px -4px rgba(79,220,146,.8)}
+.btn-outline:hover,.btn.green:hover{box-shadow:var(--neon-glow)}
+.btn:active{transform:scale(.97)}
+
+/* Navegación */
+.nav-item.active{box-shadow:inset 0 0 0 1px var(--brand-line),0 0 20px -6px rgba(79,220,146,.5)}
+.nav-item.active .ico{filter:drop-shadow(0 0 5px rgba(79,220,146,.8))}
+.nav-item .ico{transition:transform .2s}.nav-item:hover .ico{transform:scale(1.12)}
+.nav-count{animation:pulseBadge 2.2s ease-in-out infinite}
+@keyframes pulseBadge{0%,100%{box-shadow:0 0 0 0 rgba(239,195,90,.55)}50%{box-shadow:0 0 0 6px rgba(239,195,90,0)}}
+.live-dot,.live-tag i,.seller-chip i{animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(79,220,146,.6)}50%{box-shadow:0 0 0 6px rgba(79,220,146,0)}}
+.brand-mark{box-shadow:0 0 22px -2px rgba(79,220,146,.6)}
+.user-avatar{box-shadow:0 0 0 0 rgba(79,220,146,.5)}
+
+/* Campos: foco neón */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 3px var(--brand-soft),0 0 18px -2px rgba(79,220,146,.45)}
+.request-radio:has(input:checked){box-shadow:var(--neon-glow)}
+
+/* Entradas escalonadas (una sola secuencia al abrir cada vista) */
+.app-view.active .metric-card,.app-view.active .surface-card,.app-view.active .view-heading,.app-view.active .reseller-campaign-card,.public-service-card,.landing-promo,.sales-hero>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.app-view.active .metric-card:nth-child(2),.public-service-card:nth-child(2){animation-delay:.07s}
+.app-view.active .metric-card:nth-child(3),.public-service-card:nth-child(3){animation-delay:.14s}
+.app-view.active .metric-card:nth-child(4),.public-service-card:nth-child(4){animation-delay:.21s}
+.app-view.active .surface-card{animation-delay:.12s}
+.app-view.active .surface-card~.surface-card{animation-delay:.2s}
+.sales-hero>*:nth-child(2){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+tbody tr,.service-row,.campaign-item{animation:rowIn .4s ease-out both}
+tbody tr:nth-child(1){animation-delay:.04s}tbody tr:nth-child(2){animation-delay:.09s}tbody tr:nth-child(3){animation-delay:.14s}tbody tr:nth-child(4){animation-delay:.19s}tbody tr:nth-child(n+5){animation-delay:.24s}
+@keyframes rowIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.metric-card strong{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both .15s}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.pill.green{box-shadow:0 0 12px -3px rgba(79,220,146,.5)}
+.pill.amber{box-shadow:0 0 12px -3px rgba(239,195,90,.4)}
+.pill.red{box-shadow:0 0 12px -3px rgba(242,123,134,.4)}
+.demo-flag{animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-3px)}}
+.wa-fab{animation:fabIn .6s .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes fabIn{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1;transform:none}}
+.modal-card,.public-modal-card{box-shadow:0 0 0 1px rgba(79,220,146,.25),0 0 50px -10px rgba(79,220,146,.3),0 40px 90px -20px rgba(0,0,0,.8)}
+.handoff-success-mark{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both,pulseDot 2.4s 1s infinite}
+.hero-copy h1{background:linear-gradient(180deg,#fff,#b9e9cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ───── Listas compactas apiladas en móvil ───── */
+@media(max-width:760px){
+  tbody{gap:8px}
+  tbody tr{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line-2);background:linear-gradient(160deg,var(--surface-2),var(--bg-2))}
+  tbody tr::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--brand);box-shadow:0 0 12px var(--brand)}
+  td{padding:7px 0;border:0;font-size:13.5px;gap:1px;min-width:0}
+  td::before{font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.01em}
+  /* título + estado en la primera línea */
+  td:first-child{grid-column:1/-1;padding:0 0 8px;margin-bottom:4px;border-bottom:1px dashed var(--line-2);font-size:15.5px}
+  td:first-child::before{display:none}
+  td[data-label="Estado"],td[data-label="Decisión"]{order:-1;position:absolute;top:12px;right:14px;padding:0;width:auto}
+  td[data-label="Estado"]::before,td[data-label="Decisión"]::before{display:none}
+  tr:has(td[data-label="Estado"]) td:first-child{padding-right:112px}
+  /* servicio / ID ocupan el ancho y los datos cortos van de a 3 */
+  td[data-label="Servicio"],td[data-label="Cliente"],td[data-label="WhatsApp"],td[data-label="Revendedor"],td[data-label="Email"],td[data-label="Campaña"],td[data-label="Enlace individual"],td[data-label="ID solicitud"]{grid-column:1/-1}
+  td:has(.actions),td:has(.proof-control),td:has(.proof-upload-btn){grid-column:1/-1;margin-top:6px;padding-top:10px;border-top:1px dashed var(--line-2)}
+  td:has(.actions)::before,td:has(.proof-control)::before,td:has(.proof-upload-btn)::before{display:none}
+  td:last-child{border:0}
+  td .actions{gap:6px}td .actions .btn{min-height:38px;font-size:12.5px}
+  td small{font-size:11.5px;margin-top:1px}
+  .id-cell{font-size:11.5px}
+  td[data-label="Venta"],td[data-label="Comisión"],td[data-label="A transferir"],td[data-label="Importe"],td[data-label="Costo"],td[data-label="Resultado"]{font-variant-numeric:tabular-nums;font-weight:700;color:var(--text)}
+  td[data-label="A transferir"]{color:var(--brand)}
+  .metric-card::before,.surface-card::before{opacity:.7}
+}
+@media(prefers-reduced-motion:reduce){body::before,.btn-primary::after,.promo-card::after,.landing-share-card::after,.public-contact::after,.hero-glass::after,.nav-count,.live-dot,.demo-flag{animation:none!important}}
