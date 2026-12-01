@@ -1,0 +1,2 @@
+import {registerReseller} from './auth.js';import {$,showMessage} from './common.js';
+$('#registerForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#name').value.trim(),email=$('#email').value.trim(),phone=$('#phone').value.trim(),slug=$('#slug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-'),password=$('#password').value;try{await registerReseller({name,email,password,phone,slug});showMessage($('#message'),'Registro recibido. Tu cuenta queda pendiente de aprobación.','success');}catch(err){showMessage($('#message'),err.message,'error');}});
